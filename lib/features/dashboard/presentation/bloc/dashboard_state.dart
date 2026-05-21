@@ -1,0 +1,28 @@
+import 'package:equatable/equatable.dart';
+import 'package:spend_arc/features/dashboard/domain/entities/spending_summary.dart';
+
+abstract class DashboardState extends Equatable {
+  const DashboardState();
+  @override
+  List<Object?> get props => [];
+}
+
+class DashboardInitial extends DashboardState {}
+
+class DashboardLoading extends DashboardState {}
+
+class DashboardLoaded extends DashboardState {
+  final SpendingSummary summary;
+  const DashboardLoaded(this.summary);
+
+  @override
+  List<Object?> get props => [summary];
+}
+
+class DashboardError extends DashboardState {
+  final String message;
+  const DashboardError(this.message);
+
+  @override
+  List<Object?> get props => [message];
+}
